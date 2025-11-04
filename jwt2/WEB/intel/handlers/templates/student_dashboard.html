@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой профиль | Колледж</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #131619;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Анимированный фон с градиентами */
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        .gradient {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+        }
+
+        .gradient-1 {
+            width: 400px;
+            height: 400px;
+            top: 10%;
+            left: 5%;
+            background: linear-gradient(135deg, #5F7ADB 0%, #A2B2EE 100%);
+            animation: float 25s infinite ease-in-out;
+        }
+
+        .gradient-2 {
+            width: 500px;
+            height: 500px;
+            bottom: 5%;
+            right: 5%;
+            background: linear-gradient(135deg, #A2B2EE 0%, #5F7ADB 100%);
+            animation: float 30s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(30px, 40px) scale(1.1);
+            }
+            50% {
+                transform: translate(-20px, 30px) scale(0.9);
+            }
+            75% {
+                transform: translate(20px, -20px) scale(1.05);
+            }
+        }
+
+        /* Основной контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(38, 41, 43, 0.85);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(95, 122, 219, 0.2);
+            animation: formGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes formGlow {
+            from {
+                box-shadow: 
+                    0 0 20px rgba(95, 122, 219, 0.3),
+                    0 0 40px rgba(162, 178, 238, 0.2);
+            }
+            to {
+                box-shadow: 
+                    0 0 25px rgba(95, 122, 219, 0.4),
+                    0 0 50px rgba(162, 178, 238, 0.3);
+            }
+        }
+
+        /* Шапка */
+        .header {
+            background: linear-gradient(135deg, #2E3239 0%, #26292B 100%);
+            padding: 30px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%235F7ADB' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #5F7ADB 0%, #A2B2EE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(95, 122, 219, 0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        .header p {
+            color: #A2B2EE;
+            font-size: 1.2rem;
+            font-weight: 300;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Информация пользователя */
+        .user-info {
+            padding: 40px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: rgba(46, 50, 57, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(95, 122, 219, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(95, 122, 219, 0.2);
+            border-color: rgba(95, 122, 219, 0.4);
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            color: #A2B2EE;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .info-card p {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: white;
+        }
+
+        /* Статус посещаемости */
+        .attendance-status {
+            padding: 0 40px 40px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .status-card {
+            background: rgba(46, 50, 57, 0.7);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .status-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .status-present {
+            border-color: rgba(76, 175, 80, 0.4);
+            background: linear-gradient(135deg, rgba(46, 50, 57, 0.8) 0%, rgba(76, 175, 80, 0.1) 100%);
+        }
+
+        .status-absent {
+            border-color: rgba(244, 67, 54, 0.4);
+            background: linear-gradient(135deg, rgba(46, 50, 57, 0.8) 0%, rgba(244, 67, 54, 0.1) 100%);
+        }
+
+        .status-unknown {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(46, 50, 57, 0.8);
+        }
+
+        .status-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .status-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .status-details {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .hours-badge {
+            display: inline-block;
+            background: rgba(244, 67, 54, 0.2);
+            color: #F44336;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+
+        /* Статистика */
+        .stats-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stat-item {
+            background: rgba(46, 50, 57, 0.7);
+            border-radius: 15px;
+            padding: 25px 20px;
+            text-align: center;
+            border: 1px solid rgba(95, 122, 219, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(95, 122, 219, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #5F7ADB 0%, #A2B2EE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: #A2B2EE;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        /* Дополнительная информация */
+        .additional-info {
+            padding: 0 40px 40px;
+        }
+
+        .info-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #A2B2EE;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: rgba(46, 50, 57, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(95, 122, 219, 0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(95, 122, 219, 0.2);
+            border-color: rgba(95, 122, 219, 0.4);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #5F7ADB;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .feature-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .attendance-status {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 25px 30px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .user-info, .attendance-status, .additional-info {
+                padding: 30px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .status-card {
+                padding: 30px;
+            }
+            
+            .status-icon {
+                font-size: 3rem;
+            }
+            
+            .status-title {
+                font-size: 1.6rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 20px 25px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .user-info, .attendance-status, .additional-info {
+                padding: 20px;
+            }
+            
+            .info-card, .status-card, .stat-item, .feature-card {
+                padding: 20px;
+            }
+            
+            .status-icon {
+                font-size: 2.5rem;
+            }
+            
+            .status-title {
+                font-size: 1.3rem;
+            }
+            
+            .feature-icon {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Анимированный градиентный фон -->
+    <div class="gradient-bg">
+        <div class="gradient gradient-1"></div>
+        <div class="gradient gradient-2"></div>
+    </div>
+    
+    <!-- Основной контейнер -->
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Мой профиль</h1>
+            <p>Панель студента • {{.Date}}</p>
+        </div>
+        
+        <div class="user-info">
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>👤 ФИО</h3>
+                    <p>{{.Student.Name}}</p>
+                </div>
+                <div class="info-card">
+                    <h3>📧 Email</h3>
+                    <p>{{.Student.Email}}</p>
+                </div>
+                <div class="info-card">
+                    <h3>🏫 Группа</h3>
+                    <p>{{.Student.Group}}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="attendance-status">
+            <div class="status-card status-{{.StatusClass}}">
+                {{if eq .StatusClass "present"}}
+                    <div class="status-icon">✅</div>
+                    <div class="status-title">Присутствовал</div>
+                    <div class="status-details">Вы отмечены как присутствующий на занятиях</div>
+                {{else if eq .StatusClass "absent"}}
+                    <div class="status-icon">❌</div>
+                    <div class="status-title">Отсутствовал</div>
+                    <div class="status-details">
+                        Пропущено часов: <span class="hours-badge">{{.Attendance.HoursMissed}} ч</span>
+                    </div>
+                    {{if .Attendance.Reason}}
+                    <div class="status-details">
+                        Причина: {{.Attendance.Reason}}
+                    </div>
+                    {{end}}
+                {{else}}
+                    <div class="status-icon">❓</div>
+                    <div class="status-title">Не отмечен</div>
+                    <div class="status-details">Староста еще не отметил ваше присутствие</div>
+                {{end}}
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">{{.Student.Group}}</div>
+                    <div class="stat-label">Ваша группа</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">
+                        {{if .HasRecord}}
+                            {{if eq .StatusClass "present"}}0{{else}}{{.Attendance.HoursMissed}}{{end}}
+                        {{else}}0{{end}}
+                    </div>
+                    <div class="stat-label">Пропущено часов сегодня</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="additional-info">
+            <h2 class="info-title">🚀 Быстрый доступ</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <div class="feature-title">Учебные материалы</div>
+                    <div class="feature-description">Доступ к лекциям, заданиям и методичкам</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <div class="feature-title">Расписание</div>
+                    <div class="feature-description">Актуальное расписание занятий и событий</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <div class="feature-title">Успеваемость</div>
+                    <div class="feature-description">Оценки и академические результаты</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <div class="feature-title">Общение</div>
+                    <div class="feature-description">Чат с группой и преподавателями</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Анимация появления элементов
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.info-card, .status-card, .stat-item, .feature-card');
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>

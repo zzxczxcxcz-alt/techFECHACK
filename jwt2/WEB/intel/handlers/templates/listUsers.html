@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учёт посещаемости | Колледж</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #131619;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Анимированный фон с градиентами */
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        .gradient {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+        }
+
+        .gradient-1 {
+            width: 400px;
+            height: 400px;
+            top: 10%;
+            left: 5%;
+            background: linear-gradient(135deg, #5F7ADB 0%, #A2B2EE 100%);
+            animation: float 25s infinite ease-in-out;
+        }
+
+        .gradient-2 {
+            width: 500px;
+            height: 500px;
+            bottom: 5%;
+            right: 5%;
+            background: linear-gradient(135deg, #A2B2EE 0%, #5F7ADB 100%);
+            animation: float 30s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(30px, 40px) scale(1.1);
+            }
+            50% {
+                transform: translate(-20px, 30px) scale(0.9);
+            }
+            75% {
+                transform: translate(20px, -20px) scale(1.05);
+            }
+        }
+
+        /* Основной контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(38, 41, 43, 0.85);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(95, 122, 219, 0.2);
+            animation: formGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes formGlow {
+            from {
+                box-shadow: 
+                    0 0 20px rgba(95, 122, 219, 0.3),
+                    0 0 40px rgba(162, 178, 238, 0.2);
+            }
+            to {
+                box-shadow: 
+                    0 0 25px rgba(95, 122, 219, 0.4),
+                    0 0 50px rgba(162, 178, 238, 0.3);
+            }
+        }
+
+        /* Шапка */
+        .header {
+            background: linear-gradient(135deg, #2E3239 0%, #26292B 100%);
+            padding: 30px 40px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%235F7ADB' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #5F7ADB 0%, #A2B2EE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(95, 122, 219, 0.5);
+        }
+
+        .header p {
+            color: #A2B2EE;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        /* Кнопка вернуться */
+        .back-btn {
+            position: relative;
+            z-index: 2;
+            padding: 12px 24px;
+            background: rgba(95, 122, 219, 0.2);
+            border: 1px solid rgba(95, 122, 219, 0.3);
+            border-radius: 10px;
+            color: #A2B2EE;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: rgba(95, 122, 219, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(95, 122, 219, 0.2);
+            color: white;
+        }
+
+        /* Таблица */
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .attendance-table thead {
+            background: rgba(46, 50, 57, 0.9);
+        }
+
+        .attendance-table th {
+            padding: 20px 15px;
+            text-align: left;
+            color: #A2B2EE;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            border-bottom: 2px solid rgba(95, 122, 219, 0.3);
+        }
+
+        .attendance-table tbody tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .attendance-table tbody tr:hover {
+            background: rgba(46, 50, 57, 0.5);
+        }
+
+        .attendance-table td {
+            padding: 18px 15px;
+        }
+
+        .student-name {
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        /* Бейджи статусов */
+        .status-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .status-unknown {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .status-present {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .status-absent {
+            background: rgba(244, 67, 54, 0.2);
+            color: #F44336;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+
+        /* Группа кнопок */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-present {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-present:hover {
+            background: rgba(76, 175, 80, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(76, 175, 80, 0.2);
+        }
+
+        .btn-absent {
+            background: rgba(244, 67, 54, 0.2);
+            color: #F44336;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+
+        .btn-absent:hover {
+            background: rgba(244, 67, 54, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(244, 67, 54, 0.2);
+        }
+
+        /* Статистика */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 30px;
+            background: rgba(46, 50, 57, 0.5);
+            border-top: 1px solid rgba(95, 122, 219, 0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #5F7ADB 0%, #A2B2EE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: #A2B2EE;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Уведомления */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateX(150%);
+            transition: transform 0.4s ease;
+            z-index: 1000;
+            max-width: 350px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .notification.error {
+            background: rgba(244, 67, 54, 0.9);
+            color: white;
+            border-left: 4px solid #F44336;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header {
+                padding: 25px 20px;
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .attendance-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .attendance-table th, 
+            .attendance-table td {
+                padding: 12px 8px;
+            }
+            
+            .back-btn {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Анимированный градиентный фон -->
+    <div class="gradient-bg">
+        <div class="gradient gradient-1"></div>
+        <div class="gradient gradient-2"></div>
+    </div>
+    
+    <!-- Основной контейнер -->
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>🎓 Учёт посещаемости</h1>
+                <p>Группа ИС-202 • {{.Date}}</p>
+            </div>
+            <a href="/dashboard" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Вернуться
+            </a>
+        </div>
+        
+        <table class="attendance-table">
+            <thead>
+                <tr>
+                    <th width="40%">Студент</th>
+                    <th width="25%">Статус</th>
+                    <th width="35%">Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{range .Users}}
+                <tr>
+                    <td>
+                        <div class="student-name">{{.Name}}</div>
+                    </td>
+                    <td>
+                        <span class="status-badge status-unknown" id="status-{{.ID}}">
+                            Не отмечен
+                        </span>
+                    </td>
+                    <td>
+                        <div class="btn-group">
+                            <button class="btn btn-present" onclick="markAttendance({{.ID}}, 'present', '{{.Name}}')">
+                                <i class="fas fa-check"></i> Присутствовал
+                            </button>
+                            <button class="btn btn-absent" onclick="markAttendance({{.ID}}, 'absent', '{{.Name}}')">
+                                <i class="fas fa-times"></i> Отсутствовал
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {{end}}
+            </tbody>
+        </table>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="total-count">{{len .Users}}</div>
+                <div class="stat-label">Всего студентов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="present-count">0</div>
+                <div class="stat-label">Присутствуют</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="absent-count">0</div>
+                <div class="stat-label">Отсутствуют</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        let presentCount = 0;
+        let absentCount = 0;
+
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function updateStats() {
+            document.getElementById('present-count').textContent = presentCount;
+            document.getElementById('absent-count').textContent = absentCount;
+        }
+
+        function markAttendance(userId, status, studentName) {
+            const statusElement = document.getElementById('status-' + userId);
+            const oldStatus = statusElement.classList.contains('status-present') ? 'present' : 
+                            statusElement.classList.contains('status-absent') ? 'absent' : 'unknown';
+
+            // Обновляем счетчики
+            if (oldStatus === 'present') presentCount--;
+            if (oldStatus === 'absent') absentCount--;
+            if (status === 'present') presentCount++;
+            if (status === 'absent') absentCount++;
+
+            // Обновляем отображение
+            statusElement.textContent = status === 'present' ? 'Присутствовал' : 'Отсутствовал';
+            statusElement.className = `status-badge status-${status}`;
+            updateStats();
+
+            // Отправляем на сервер
+            fetch('/mark-attendance', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    user_id: userId,
+                    status: status
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const action = status === 'present' ? 'присутствовал' : 'отсутствовал';
+                    showNotification(`✅ ${studentName} отмечен как ${action}`, 'success');
+                } else {
+                    // Откатываем изменения при ошибке
+                    if (status === 'present') presentCount--;
+                    if (status === 'absent') absentCount--;
+                    if (oldStatus === 'present') presentCount++;
+                    if (oldStatus === 'absent') absentCount++;
+                    
+                    statusElement.textContent = oldStatus === 'present' ? 'Присутствовал' : 
+                                              oldStatus === 'absent' ? 'Отсутствовал' : 'Не отмечен';
+                    statusElement.className = `status-badge status-${oldStatus}`;
+                    updateStats();
+                    
+                    showNotification('❌ Ошибка при сохранении', 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                // Откатываем изменения при ошибке сети
+                if (status === 'present') presentCount--;
+                if (status === 'absent') absentCount--;
+                if (oldStatus === 'present') presentCount++;
+                if (oldStatus === 'absent') absentCount++;
+                
+                statusElement.textContent = oldStatus === 'present' ? 'Присутствовал' : 
+                                          oldStatus === 'absent' ? 'Отсутствовал' : 'Не отмечен';
+                statusElement.className = `status-badge status-${oldStatus}`;
+                updateStats();
+                
+                showNotification('❌ Ошибка соединения', 'error');
+            });
+        }
+    </script>
+</body>
+</html>

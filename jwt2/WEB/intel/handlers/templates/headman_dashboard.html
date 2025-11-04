@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Панель старосты</title>
+    <style>
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .attendance-table th, .attendance-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        .status-btn {
+            padding: 5px 10px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .present { background: #90EE90; }
+        .absent { background: #FFB6C1; }
+        .late { background: #FFFACD; }
+    </style>
+</head>
+<body>
+    <h1>📊 Отметка посещаемости</h1>
+    
+    <form method="POST" action="/headman-mark-attendance/">
+        <div>
+            <label>Дата: <input type="date" name="date" required></label>
+            <label>Предмет: <input type="text" name="subject" required></label>
+        </div>
+        
+        <table class="attendance-table">
+            <thead>
+                <tr>
+                    <th>Студент</th>
+                    <th>✅ Был</th>
+                    <th>❌ Не был</th>
+                    <th>⏰ Опоздал</th>
+                </tr>
+            </thead>
+            <tbody id="studentsTable">
+                <!-- Сюда JS вставит студентов -->
+            </tbody>
+        </table>
+        
+        <button type="submit">Сохранить посещаемость</button>
+    </form>
+
+
+</body>
+</html>
